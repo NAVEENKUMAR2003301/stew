@@ -3,7 +3,7 @@ import axios from 'axios';
 export const TOKEN_KEY = 'evora_admin_token';
 
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL: import.meta.env.VITE_API_URL || 'https://stew-sxe6.vercel.app/api',
   timeout: 60000,
 });
 
