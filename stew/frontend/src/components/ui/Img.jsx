@@ -17,8 +17,13 @@ const tones = [
   - shimmer skeleton while loading, then a smooth fade-in
   - the uploaded photo ALWAYS wins; the gradient placeholder (no letters) shows only
     when there is no photo yet or the link is broken
-  - while developing (npm run dev) an empty card explains WHY it is empty
+  - an empty card can explain WHY it is empty (see debugOn below)
 */
+
+// debug labels show while developing, or on the live site when the address ends with ?debug=1
+const debugOn = () =>
+  import.meta.env.DEV || (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('debug'));
+
 export default function Img({ src, alt = '', label = '', w = 1200, className = '', imgClassName = '' }) {
   const [state, setState] = useState(src ? 'loading' : 'empty');
   const ref = useRef(null);
@@ -33,7 +38,7 @@ export default function Img({ src, alt = '', label = '', w = 1200, className = '
   }, [src]);
 
   useEffect(() => {
-    if (state === 'error' && import.meta.env.DEV) console.warn('[Img] photo failed to load:', src);
+    if (state === 'error' && debugOn()) console.warn('[Img] photo failed to load:', src);
   }, [state, src]);
 
   if (!src || state === 'error') {
@@ -54,7 +59,7 @@ export default function Img({ src, alt = '', label = '', w = 1200, className = '
           <rect width="100%" height="100%" fill="url(#evora-p)" />
         </svg>
         <Sparkles className="relative text-white/70" size={34} />
-        {import.meta.env.DEV && (
+        {debugOn() && (
           <p className="absolute inset-x-2 bottom-2 break-all rounded bg-black/60 p-2 text-[10px] leading-tight text-white">
             {!src ? 'DEBUG: no photo link is saved for this item' : `DEBUG: photo link failed to load: ${src}`}
           </p>
