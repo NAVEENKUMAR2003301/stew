@@ -81,9 +81,18 @@ function FormModal({ title, fields, item, options, endpoint, onClose, onSaved })
       newFiles.forEach((n) => fd.append('images', n.file));
       if (removeIds.length) fd.append('removeImages', JSON.stringify(removeIds));
 
-      if (item) await api.put(`/${endpoint}/${item._id}`, fd);
-      else await api.post(`/${endpoint}`, fd);
-      toast.success(item ? 'Updated' : 'Created');
+      const res = item ? await api.put(`/${endpoint}/${item._id}`, fd) : await api.post(`/${endpoint}`, fd);
+      const saved = res.data;
+      const coverLost = !!cover && !saved?.image?.url;
+      const galleryLost = newFiles.length > 0 && !(saved?.images || []).length;
+      if (coverLost || galleryLost) {
+        toast.error(
+          'Saved, but the server did NOT store the photo. Your live backend is running old code: redeploy the latest backend, then upload the photo again.',
+          { duration: 10000 }
+        );
+      } else {
+        toast.success(item ? 'Updated' : 'Created');
+      }
       onSaved();
     } catch (err) {
       toast.error(errMsg(err));
@@ -212,6 +221,7 @@ export default function ResourceManager({ title, plural, endpoint, fields, getTi
   const [options, setOptions] = useState({});
   const [editing, setEditing] = useState(undefined); // undefined=closed, null=new, obj=edit
   const [q, setQ] = useState('');
+  const hasPhotoField = fields.some((f) => f.type === 'image' || f.type === 'images');
 
   const load = () =>
     api.get(`/${endpoint}/admin/all`).then((r) => setItems(r.data)).catch((e) => { toast.error(errMsg(e)); setItems([]); });
@@ -265,6 +275,9 @@ export default function ResourceManager({ title, plural, endpoint, fields, getTi
               <Img src={it.image?.url || it.images?.[0]?.url} alt={getTitle(it)} label={getTitle(it)} w={700} className="aspect-[16/10]" />
               <div className="flex flex-1 flex-col p-4">
                 <div className="flex flex-wrap gap-1.5">
+                  {hasPhotoField && !(it.image?.url || it.images?.[0]?.url) && (
+                    <span className="chip !bg-red-100 !text-red-700">No photo saved</span>
+                  )}
                   {(getBadges?.(it) || []).map((b) => <span key={b} className="chip">{b}</span>)}
                 </div>
                 <h3 className="mt-2 font-display text-xl leading-snug">{getTitle(it)}</h3>

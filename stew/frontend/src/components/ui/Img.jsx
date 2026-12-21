@@ -17,9 +17,8 @@ const tones = [
   - shimmer skeleton while loading, then a smooth fade-in
   - the uploaded photo ALWAYS wins; the gradient placeholder (no letters) shows only
     when there is no photo yet or the link is broken
-  - an empty card can explain WHY it is empty (see debugOn below)
+  - while developing (npm run dev) an empty card explains WHY it is empty
 */
-
 // debug labels show while developing, or on the live site when the address ends with ?debug=1
 const debugOn = () =>
   import.meta.env.DEV || (typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('debug'));

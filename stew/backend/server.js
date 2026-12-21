@@ -25,7 +25,9 @@ app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
 if (process.env.NODE_ENV !== 'production') app.use(morgan('dev'));
 
-app.get('/', (_req, res) => res.json({ ok: true, service: 'Evora Events API' }));
+app.get('/', (_req, res) =>
+  res.json({ ok: true, service: 'Evora Events API', build: 'img-v3', allowedOrigins: allowed })
+);
 
 // connect to MongoDB on demand (needed on Vercel, harmless elsewhere)
 app.use('/api', async (_req, _res, next) => {
