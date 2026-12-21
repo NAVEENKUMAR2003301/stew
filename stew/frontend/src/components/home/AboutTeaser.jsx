@@ -25,7 +25,7 @@ export default function AboutTeaser() {
         <Reveal>
           <div className="relative mx-auto w-full max-w-xl">
             <div className="grid h-[26rem] grid-cols-5 grid-rows-2 gap-3 sm:h-[34rem] md:gap-4">
-              <Img src={g[0]?.image?.url} label="Evora" alt="Event" w={1000} className="col-span-3 row-span-2 rounded-[2rem]" imgClassName="transition duration-[1400ms] hover:scale-105" />
+              <Img src={g[0]?.image?.url} label="stew" alt="Event" w={1000} className="col-span-3 row-span-2 rounded-[2rem]" imgClassName="transition duration-[1400ms] hover:scale-105" />
               <Img src={g[1]?.image?.url} label="Joy" alt="Event" w={700} className="col-span-2 rounded-3xl" imgClassName="transition duration-[1400ms] hover:scale-105" />
               <Img src={g[2]?.image?.url} label="Grand" alt="Event" w={700} className="col-span-2 rounded-3xl" imgClassName="transition duration-[1400ms] hover:scale-105" />
             </div>

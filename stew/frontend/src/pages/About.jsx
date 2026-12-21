@@ -40,7 +40,7 @@ function Manifesto() {
 
 /* ---------- journey ---------- */
 const journey = [
-  ['2014', 'A small table, a big dream', 'Evora began as a two-person team planning family functions from a rented room. Our first event had 80 guests and one borrowed sound system — and a client who still calls us for every celebration.'],
+  ['2014', 'A small table, a big dream', 'stew began as a two-person team planning family functions from a rented room. Our first event had 80 guests and one borrowed sound system — and a client who still calls us for every celebration.'],
   ['2017', 'The first grand wedding', 'A three-day wedding for 1,000 guests taught us the art of scale: logistics, hospitality and keeping a hundred moving parts calm.'],
   ['2020', 'Reinventing celebration', 'When the world paused, we learned to celebrate differently — intimate gatherings, hybrid events and safer, smarter planning that we still use today.'],
   ['2023', 'From weddings to everything', 'Corporate summits, concerts and destination events joined our portfolio. One team, every kind of celebration.'],

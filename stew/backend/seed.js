@@ -33,7 +33,7 @@ const events = [
 ];
 
 const testimonials = [
-  { name: 'Priya & Arjun', eventType: 'Wedding', message: 'Evora turned our wedding into a dream. Every detail felt personal, and our guests are still talking about it.' },
+  { name: 'Priya & Arjun', eventType: 'Wedding', message: 'stew turned our wedding into a dream. Every detail felt personal, and our guests are still talking about it.' },
   { name: 'Rajesh Kumar', eventType: 'Corporate Summit', message: 'Flawless execution for 2000 attendees. Professional, calm and always one step ahead.' },
   { name: 'Anitha S.', eventType: 'Birthday Party', message: 'My daughter\'s birthday looked like a fairy tale. The team handled everything so I could just enjoy.' },
   { name: 'Vignesh & Divya', eventType: 'Engagement', message: 'Warm, creative and super responsive. They understood our vision from the first meeting.' },
@@ -56,7 +56,7 @@ const run = async () => {
   await mongoose.connect(process.env.MONGO_URI);
   console.log('Connected. Seeding...');
 
-  const email = (process.env.ADMIN_EMAIL || 'admin@evora.com').toLowerCase();
+  const email = (process.env.ADMIN_EMAIL || 'admin@stew.com').toLowerCase();
   if (!(await Admin.findOne({ email }))) {
     await Admin.create({ name: 'Admin', email, password: process.env.ADMIN_PASSWORD || 'Admin@12345' });
     console.log(`Admin created: ${email}`);

@@ -28,7 +28,7 @@ export default function GalleryStrip() {
           >
             <Img
               src={g.image?.url}
-              label={g.title || 'Evora'}
+              label={g.title || 'stew'}
               alt={g.title}
               w={800}
               className="aspect-[3/4]"

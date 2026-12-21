@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState } from 'react';
 import { api } from '../lib/api';
 
 const defaults = {
-  brandName: 'Evora Events',
+  brandName: 'stew Events',
   tagline: 'Every celebration, beautifully orchestrated.',
   heroTitle: 'Grand Events. Seamlessly Orchestrated.',
   heroSubtitle:
@@ -10,7 +10,7 @@ const defaults = {
   heroImage: null,
   phone: '+91 98765 43210',
   whatsapp: '919876543210',
-  email: 'hello@evora.com',
+  email: 'hello@stew.com',
   address: '12, Royal Plaza, Madurai, Tamil Nadu, India',
   mapEmbed: '',
   instagram: '',

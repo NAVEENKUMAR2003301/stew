@@ -19,7 +19,7 @@ export default function Experience() {
             <SectionHeading
               light
               eyebrow="How it works"
-              title={<>The <em>Evora</em> experience</>}
+              title={<>The <em>stew</em> experience</>}
               text="A clear five-step journey. You always know where we are, what happens next and what it costs."
             />
           </div>

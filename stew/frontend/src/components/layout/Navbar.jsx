@@ -37,7 +37,7 @@ export default function Navbar() {
   }, [open]);
 
   const light = darkTop(pathname) && !scrolled; // white text over hero
-  const brand = settings.brandName || 'Evora Events';
+  const brand = settings.brandName || 'stew Events';
   const [first, ...rest] = brand.split(' ');
 
   return (

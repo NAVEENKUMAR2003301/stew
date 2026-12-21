@@ -5,7 +5,7 @@ import Admin from './models/Admin.js';
 
 dns.setServers(['8.8.8.8', '1.1.1.1']);
 
-const email = (process.env.ADMIN_EMAIL || 'admin@evora.com').toLowerCase();
+const email = (process.env.ADMIN_EMAIL || 'admin@stew.com').toLowerCase();
 const password = process.env.ADMIN_PASSWORD || 'Admin@12345';
 
 await mongoose.connect(process.env.MONGO_URI);

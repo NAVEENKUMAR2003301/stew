@@ -1,4 +1,4 @@
-# Evora Events — MERN Event Management Website
+# stew Events — MERN Event Management Website
 
 Responsive (mobile / tablet / laptop) website for an event company that does **all kinds of events**
 (weddings, birthdays, corporate, concerts, baby showers, engagements, destination events…).
@@ -8,7 +8,7 @@ Responsive (mobile / tablet / laptop) website for an event company that does **a
 - **Stack** — React + Tailwind CSS v4 (Vite) · Node/Express · MongoDB · Cloudinary (images)
 
 ```
-evora/
+stew/
 ├── backend/     Express API (MongoDB + Cloudinary + JWT admin)
 └── frontend/
     ├── src/     ← copy this into YOUR existing React + Tailwind v4 project (replaces src/)
@@ -31,7 +31,7 @@ npm run dev               # API on http://localhost:5000
 
 | Key | What |
 |---|---|
-| `MONGO_URI` | Local `mongodb://127.0.0.1:27017/evora_events` or MongoDB Atlas URL |
+| `MONGO_URI` | Local `mongodb://127.0.0.1:27017/stew_events` or MongoDB Atlas URL |
 | `JWT_SECRET` | any long random string |
 | `CLOUDINARY_CLOUD_NAME / API_KEY / API_SECRET` | from cloudinary.com → Dashboard |
 | `CLIENT_URL` | frontend URL (`http://localhost:5173`; comma-separate for several) |

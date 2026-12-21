@@ -51,11 +51,11 @@ export default function Img({ src, alt = '', label = '', w = 1200, className = '
       >
         <svg className="absolute inset-0 h-full w-full opacity-[0.12]" aria-hidden="true">
           <defs>
-            <pattern id="evora-p" width="36" height="36" patternUnits="userSpaceOnUse">
+            <pattern id="stew-p" width="36" height="36" patternUnits="userSpaceOnUse">
               <path d="M18 2l4 12 12 4-12 4-4 12-4-12L2 18l12-4z" fill="#fff" />
             </pattern>
           </defs>
-          <rect width="100%" height="100%" fill="url(#evora-p)" />
+          <rect width="100%" height="100%" fill="url(#stew-p)" />
         </svg>
         <Sparkles className="relative text-white/70" size={34} />
         {debugOn() && (

@@ -26,7 +26,7 @@ app.use(express.urlencoded({ extended: true }));
 if (process.env.NODE_ENV !== 'production') app.use(morgan('dev'));
 
 app.get('/', (_req, res) =>
-  res.json({ ok: true, service: 'Evora Events API', build: 'img-v3', allowedOrigins: allowed })
+  res.json({ ok: true, service: 'stew Events API', build: 'img-v3', allowedOrigins: allowed })
 );
 
 // connect to MongoDB on demand (needed on Vercel, harmless elsewhere)

@@ -1,7 +1,7 @@
 import cloudinary from '../config/cloudinary.js';
 import { toWebp } from './image.js';
 
-const folder = () => process.env.CLOUDINARY_FOLDER || 'evora';
+const folder = () => process.env.CLOUDINARY_FOLDER || 'stew';
 
 // Upload one multer memory file -> converted to WebP -> Cloudinary. Returns { url, publicId }
 export const uploadBuffer = async (file, sub = 'misc') => {

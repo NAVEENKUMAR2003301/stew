@@ -4,7 +4,7 @@ import mongoose from 'mongoose';
 const schema = new mongoose.Schema(
   {
     key: { type: String, default: 'main', unique: true },
-    brandName: { type: String, default: 'Evora Events' },
+    brandName: { type: String, default: 'stew Events' },
     tagline: { type: String, default: 'Every celebration, beautifully orchestrated.' },
     heroTitle: { type: String, default: 'Grand Events. Seamlessly Orchestrated.' },
     heroSubtitle: {
@@ -15,7 +15,7 @@ const schema = new mongoose.Schema(
     heroImage: { url: String, publicId: String },
     phone: { type: String, default: '+91 98765 43210' },
     whatsapp: { type: String, default: '919876543210' },
-    email: { type: String, default: 'hello@evora.com' },
+    email: { type: String, default: 'hello@stew.com' },
     address: { type: String, default: '12, Royal Plaza, Madurai, Tamil Nadu, India' },
     mapEmbed: { type: String, default: '' },
     instagram: { type: String, default: '' },
